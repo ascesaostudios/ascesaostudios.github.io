@@ -171,6 +171,13 @@
   .plat:hover { transform: translateY(-3px); border-color: #f5b942; }
   .plat .icone { font-size: 1.7rem; }
   .plat small { color: #8d97c4; font-weight: 600; }
+
+  .faixa { position: absolute; top: 26px; right: -44px; transform: rotate(38deg); z-index: 3;
+    background: linear-gradient(90deg,#f5b942,#ff7ab6); color: #1a0b16; font-weight: 900;
+    letter-spacing: 2.5px; font-size: .82rem; padding: 7px 52px; text-transform: uppercase;
+    box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+  .card.em-breve img { filter: saturate(.75) brightness(.82); }
+  .modal-caixa .capa-wrap { position: relative; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -324,9 +331,10 @@ const HISTORIAS = [
 ];
 
 function cartao(h, i, rank) {
-  return `<article class="card" data-titulo="${h.titulo.toLowerCase()}" onclick="abrirDetalhes(${i})">
+  return `<article class="card ${h.tag === "Em breve" ? "em-breve" : ""}" data-titulo="${h.titulo.toLowerCase()}" onclick="abrirDetalhes(${i})">
     ${h.tag ? `<span class="tag ${h.tagClasse}">${h.tag}</span>` : ""}
     ${rank ? `<span class="rank">${rank}</span>` : ""}
+    ${h.tag === "Em breve" ? `<span class="faixa">Em breve</span>` : ""}
     <img src="${h.capa}" alt="${h.titulo}" loading="lazy">
     <div class="info"><div class="titulo">${h.titulo}</div><div class="meta">${h.meta}</div></div>
   </article>`;
@@ -342,7 +350,7 @@ document.getElementById("trilho-breve").innerHTML =
 function abrirDetalhes(i) {
   const h = HISTORIAS[i];
   document.getElementById("modal-caixa").innerHTML = `
-    <img class="capa" src="${h.capa}" alt="${h.titulo}">
+    <div class="capa-wrap"><img class="capa" src="${h.capa}" alt="${h.titulo}">${h.tag === "Em breve" ? `<span class="faixa">Em breve</span>` : ""}</div>
     <div class="modal-corpo">
       <h3>${h.titulo}</h3>
       <div class="meta">${h.meta} · Ascensão Studios</div>
