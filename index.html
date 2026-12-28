@@ -252,7 +252,7 @@
 
 <footer>
   <b>Ascensão Studios</b> · Histórias de Superação<br>
-  Nova parte toda semana · Feito com ❤️ pelo Maycon<br><span style="display:inline-block;margin-top:10px;background:#1c1c1c;border:1px solid #333;border-radius:999px;padding:7px 16px;color:#ffd97a;font-weight:700">👀 <span id="visitas">…</span> visitas ao site</span>
+  Nova parte toda semana · Feito com ❤️ pelo Maycon
 </footer>
 
 
@@ -435,16 +435,5 @@ document.getElementById("form-historia").addEventListener("submit", async e => {
 
 </script>
 
-<script>
-fetch("https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fascesaostudios.github.io&title=visitas")
-  .then(r => r.text())
-  .then(svg => {
-    const nums = [...svg.matchAll(/>([\d,]+)\s*\/\s*([\d,]+)</g)];
-    const el = document.getElementById("visitas");
-    if (nums.length && el) el.textContent = nums[nums.length-1][2];
-    else if (el) el.parentElement.style.display = "none";
-  })
-  .catch(() => { const el=document.getElementById("visitas"); if (el) el.parentElement.style.display="none"; });
-</script>
 </body>
 </html>
