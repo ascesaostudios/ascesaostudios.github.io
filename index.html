@@ -238,8 +238,6 @@
   <section class="fileira">
     <h2>🎬 Catálogo — <span>nossas séries</span></h2>
     <div class="trilho" id="trilho-series"></div>
-    <h2 style="margin-top:10px">📺 Episódios — <span>Do Lixo ao Topo</span></h2>
-    <div class="trilho" id="trilho-episodios"></div>
   </section>
 
   <section class="sobre" id="sobre">
@@ -353,8 +351,6 @@ const NOVAS_SERIES = [
 ];
 document.getElementById("trilho-series").innerHTML =
   NOVAS_SERIES.map((h, i) => cartao(h, 100 + i)).join("");
-document.getElementById("trilho-episodios").innerHTML =
-  HISTORIAS.slice(0, 3).map((h, i) => cartao(h, i)).join("");
 
 function abrirDetalhes(i) {
   const h = i >= 100 ? NOVAS_SERIES[i - 100] : HISTORIAS[i];
@@ -364,6 +360,10 @@ function abrirDetalhes(i) {
       <h3>${h.titulo}</h3>
       <div class="meta">${h.meta} · Ascensão Studios</div>
       <p>${h.sinopse}</p>
+      ${h.titulo === "Do Lixo ao Topo" ? `<div class="contagem" style="text-align:left">
+        <h4>📺 Episódios</h4>
+        ${HISTORIAS.slice(0,3).map((e,i)=>`<button class="btn btn-info" style="display:block;width:100%;margin:8px 0;text-align:left" onclick="abrirDetalhes(${i})">▶ ${e.titulo.replace("Do Lixo ao Topo — ","")}</button>`).join("")}
+      </div>` : ""}
       ${h.titulo.includes("Do Lixo ao Topo") && !h.titulo.includes("Parte 1") && !h.titulo.includes("Parte 2") ? `<div class="contagem">
         <h4>⏳ Parte 3 — A ideia roubada</h4>
         <p>Uma ligação misteriosa muda tudo: Rafael é chamado à empresa de Marcos e, cheio de esperança, mostra sua maior ideia. Mas nem todo mundo que sorri pra você quer o seu bem…</p>
