@@ -368,7 +368,7 @@ function abrirDetalhes(i) {
         <h4>📺 Episódios</h4>
         ${HISTORIAS.slice(0,3).map((e,i)=>`<button class="btn btn-info" style="display:block;width:100%;margin:8px 0;text-align:left" onclick="abrirDetalhes(${i})">▶ ${e.titulo.replace("Do Lixo ao Topo — ","")}</button>`).join("")}
         <div class="btn btn-info" style="display:block;width:100%;margin:8px 0;text-align:left;opacity:.65">🔒 Parte 4: O Segredo da Mãe — em breve</div>
-        ${[5,6,7,8,9,10,11].map(n=>`<div class="btn btn-info" style="display:block;width:100%;margin:8px 0;text-align:left;opacity:.65">🔒 Parte ${n} — em breve</div>`).join("")}
+        ${[5,6,7].map(n=>`<div class="btn btn-info" style="display:block;width:100%;margin:8px 0;text-align:left;opacity:.65">🔒 Parte ${n} — em breve</div>`).join("")}
       </div>` : ""}
       ${h.titulo.includes("Do Lixo ao Topo") && !h.titulo.includes("Parte 1") && !h.titulo.includes("Parte 2") ? `<div class="contagem">
         <h4>⏳ Parte 3 — A ideia roubada</h4>
