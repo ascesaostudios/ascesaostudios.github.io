@@ -161,6 +161,13 @@
     padding: 12px 15px; font-size: .92rem; line-height: 1.55; }
   .erro { display: none; margin-top: 12px; color: #ffb3c2; font-size: .92rem; }
 
+
+  .contagem { background:#0a1128; border:1px solid #f5c51866; border-radius:16px; padding:16px; margin:18px 0; text-align:center; }
+  .contagem h4 { color:#f5c518; margin-bottom:6px; }
+  .contagem .relogio { display:flex; gap:8px; justify-content:center; margin-top:12px; }
+  .contagem .caixa { background:#141414; border:1px solid #f5c51855; border-radius:12px; width:64px; padding:10px 0; }
+  .contagem .caixa b { display:block; font-size:26px; color:#f5c518; }
+  .contagem .caixa small { color:#aaa; }
   .plataformas { display: none; margin-top: 18px; }
   .plataformas.aberto { display: block; animation: surgir .3s both; }
   .plataformas h4 { font-size: 1rem; margin-bottom: 12px; }
@@ -353,6 +360,16 @@ function abrirDetalhes(i) {
       <h3>${h.titulo}</h3>
       <div class="meta">${h.meta} · Ascensão Studios</div>
       <p>${h.sinopse}</p>
+      ${h.titulo === "Do Lixo ao Topo" ? `<div class="contagem">
+        <h4>⏳ Parte 3 — A ideia roubada</h4>
+        <p>Uma ligação misteriosa muda tudo: Rafael é chamado à empresa de Marcos e, cheio de esperança, mostra sua maior ideia. Mas nem todo mundo que sorri pra você quer o seu bem…</p>
+        <p><b>Estreia sábado, 02/01 às 19h</b></p>
+        <div class="relogio">
+          <div class="caixa"><b id="cd-d">--</b><small>dias</small></div>
+          <div class="caixa"><b id="cd-h">--</b><small>horas</small></div>
+          <div class="caixa"><b id="cd-m">--</b><small>min</small></div>
+          <div class="caixa"><b id="cd-s">--</b><small>seg</small></div>
+        </div></div>` : ""}
       <div class="botoes">
         <button class="btn btn-play" onclick="mostrarPlataformas()">▶ Assistir</button>
         <button class="btn btn-info" onclick="fecharModal()">Voltar ao catálogo</button>
@@ -372,7 +389,24 @@ function abrirDetalhes(i) {
       </div>
     </div>`;
   document.getElementById("modal").classList.add("aberto");
+  iniciarContagem();
   setTimeout(mostrarPlataformas, 250);
+}
+
+
+let cdTimer = null;
+function iniciarContagem() {
+  clearInterval(cdTimer);
+  const alvo = new Date("2027-01-02T19:00:00-03:00");
+  function tick() {
+    const d = document.getElementById("cd-d"); if (!d) { clearInterval(cdTimer); return; }
+    let s = Math.max(0, Math.floor((alvo - new Date()) / 1000));
+    d.textContent = Math.floor(s / 86400);
+    document.getElementById("cd-h").textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, "0");
+    document.getElementById("cd-m").textContent = String(Math.floor(s % 3600 / 60)).padStart(2, "0");
+    document.getElementById("cd-s").textContent = String(s % 60).padStart(2, "0");
+  }
+  tick(); cdTimer = setInterval(tick, 1000);
 }
 
 function mostrarPlataformas() {
