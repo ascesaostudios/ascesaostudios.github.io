@@ -479,6 +479,18 @@ document.getElementById("form-historia").addEventListener("submit", async e => {
 
 </script>
 
-<img src="https://hits.sh/ascesaostudios.github.io.svg" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none">
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get("dono")==="1"){localStorage.setItem("ascensao-dono","1");}
+    if(localStorage.getItem("ascensao-dono")==="1"){return;}
+  }catch(e){}
+  var i=new Image();i.width=1;i.height=1;i.alt="";
+  i.style.cssText="position:absolute;opacity:0;pointer-events:none";
+  i.src="https://hits.sh/ascesaostudios.github.io.svg";
+  document.body.appendChild(i);
+})();
+</script>
 </body>
 </html>
